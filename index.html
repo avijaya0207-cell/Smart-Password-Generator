@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Password Generator</title>
+</head>
+<body>
+
+    <h1>🔐 Smart Password Generator</h1>
+    <p>Generate a strong and secure password!</p>
+
+    <input type="text" id="password" placeholder="Your password" readonly>
+
+    <br><br>
+
+    <label>Password Length:</label>
+    <input type="number" id="length" value="12" min="4" max="30">
+
+    <br><br>
+
+    <button onclick="generatePassword()">Generate Password</button>
+    <button onclick="copyPassword()">Copy Password</button>
+
+    <script>
+        function generatePassword() {
+            let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*";
+            let length = Number(document.getElementById("length").value);
+
+            if (length < 4 || length > 30 || !Number.isInteger(length)) {
+                alert("Enter a length between 4 and 30");
+                return;
+            }
+
+            let password = "";
+
+            for (let i = 0; i < length; i++) {
+                let random = Math.floor(Math.random() * chars.length);
+                password += chars[random];
+            }
+
+            document.getElementById("password").value = password;
+        }
+
+        function copyPassword() {
+            let password = document.getElementById("password").value;
+
+            if (!password) {
+                alert("Generate a password first!");
+                return;
+            }
+
+            navigator.clipboard.writeText(password)
+                .then(() => alert("Password copied!"));
+        }
+    </script>
+
+</body>
+</html>
